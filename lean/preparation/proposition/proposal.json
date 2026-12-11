@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An integer partition is a finite weakly decreasing list of positive integers, including the empty list $[]$. A thick hook is the partition $[c^a,b^{r-a}]$ for integers $r>a\\ge 2$ and $c>b\\ge 2$, where an exponent denotes the number of copies of a part. The parameters may vary with the factor.",
+      "id": "partition-and-thick-hook",
+      "lean_fragment": "let isThickHook : List ℕ → Prop := fun rows =>\n    ∃ r a c b : ℕ,\n      a < r ∧ 2 ≤ a ∧ b < c ∧ 2 ≤ b ∧\n        rows = List.replicate a c ++ List.replicate (r - a) b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A CRIM move deletes one row from the Young diagram",
+      "id": "row-moves",
+      "lean_fragment": "let rowMoves := (List.range rows.length).map fun index =>\n      rows.take index ++ rows.drop (index + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "or deletes one column and closes the gap. In the list of parts, a move at column $j$ decreases every part at least $j$ by one and discards parts that become zero.",
+      "id": "column-moves",
+      "lean_fragment": "let columnMoves := (List.range (rows.headD 0)).map fun index =>\n      (rows.map fun width => if index < width then width - 1 else width).filter\n        (fun width => decide (0 < width))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The player with no legal move loses, and a position is losing if the player to move has no winning strategy.",
+      "id": "normal-play-losing",
+      "lean_fragment": "let losingWithFuel : ℕ → List ℕ → Bool := fun fuel =>\n    Nat.rec (motive := fun _ => List ℕ → Bool)\n      (fun _ => true)\n      (fun _ losingSmaller rows => Bool.not ((moves rows).any losingSmaller)) fuel\n  let isLosing : List ℕ → Prop := fun rows => losingWithFuel rows.sum rows = true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonempty partitions $\\mu=[\\mu_1,\\ldots,\\mu_k]$ and $\\lambda=[\\lambda_1,\\ldots,\\lambda_m]$, their ordered meld is\n$$\\mu\\diamond\\lambda=[\\mu_1+\\lambda_1,\\ldots,\\mu_1+\\lambda_m,\\mu_1,\\ldots,\\mu_k].$$\nMeld is associative and $[]$ is its two-sided identity. The empty meld is $[]$.",
+      "id": "ordered-meld",
+      "lean_fragment": "let meld : List ℕ → List ℕ → List ℕ := fun left right =>\n    let offset := left.headD 0\n    right.map (fun width => offset + width) ++ left",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 0$ and let $(H_1,\\ldots,H_n)$ be an ordered list of thick hooks. Suppose that each $H_i$ is a losing position in normal-play CRIM. Prove or refute that $H_1\\diamond\\cdots\\diamond H_n$ is also losing.",
+      "id": "conjecture-seven",
+      "lean_fragment": "∀ hooks : List (List ℕ),\n    (∀ hook ∈ hooks, isThickHook hook ∧ isLosing hook) →\n      isLosing (hooks.foldr meld [])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de38abd7b8ec50c1ed2570e08be95c49e063fd44",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the conjecture for every finite ordered list and tests losing status using the normal-play row and column moves. It includes the empty list and permits different thick-hook dimensions in different factors.",
+      "credit": "Ina Bašić, Eric Gottlieb, and Matjaž Krnc proposed Conjecture 7 in their 2026 preprint. Their Theorem 9 gives the Sprague–Grundy values of individual thick hooks. Their Theorems 3 and 16 establish closure under meld for balanced rectairs and losing rectangles, respectively.",
+      "motivation": "The authors proved that an ordered meld of losing rectangles or of balanced rectairs is losing. They ask whether the same construction works when every factor is a losing thick hook.",
+      "statement": "Let $n\\ge 0$ and let $(H_1,\\ldots,H_n)$ be an ordered list of thick hooks. Suppose that each $H_i$ is a losing position in normal-play CRIM. Prove or refute that $H_1\\diamond\\cdots\\diamond H_n$ is also losing.",
+      "title": "Melds of losing thick hooks in CRIM (Conjecture 7)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述将猜想表述为对任意有限有序因子列表成立，并按正常玩法的删行和删列规则判定必败。它纳入空列表，允许各厚钩形使用不同的尺寸。",
+      "credit": "Ina Bašić、Eric Gottlieb 和 Matjaž Krnc 在二〇二六年的预印本中提出猜想七。三位作者的定理九给出单个厚钩形的 Sprague–Grundy 值，定理三和定理十六分别证明平衡 rectair 分拆和必败矩形在合并运算下保持必败。",
+      "motivation": "作者已证明按序合并必败矩形或按序合并平衡 rectair 分拆会得到必败局面。他们进一步询问，当每个因子都是必败厚钩形时，能否沿用这一构造。",
+      "statement": "设 $n\\ge 0$，$(H_1,\\ldots,H_n)$ 是一个有序的厚钩形分拆列表。若每个 $H_i$ 都是 CRIM 正常玩法的必败局面，证明或否证其合并 $H_1\\diamond\\cdots\\diamond H_n$ 也是必败局面。",
+      "title": "CRIM 中必败厚钩形的合并（猜想 7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-025051-F702-MeldsOfLosingThickHooksAreLosing",
+  "review_scope": {
+    "boundary_cases": "An empty list melds to the empty terminal partition and is losing. A singleton melds to its sole factor and is covered by the hypothesis. The final row and final column of a nonempty diagram are included in the move enumerations.",
+    "correspondence": {
+      "conclusion": "The proposition says the single partition obtained by the ordered meld of all factors is a losing CRIM position.",
+      "correspondence": "The natural-number row lists encode Young diagrams. The two enumerations give precisely the original CRIM options on reachable partitions. Each option strictly reduces area, so the Boolean losing recursion has enough fuel and tests the same normal-play outcome.",
+      "definitions": "The source represents partitions by decreasing positive parts, defines thick hooks as two constant-width blocks, and defines the ordered meld by shifting and prepending the right operand. The game deletes one row or one column and uses normal play.",
+      "hypotheses": "The factors form a finite list in the specified order. Each independently has thick-hook shape and is a losing position before the meld is taken.",
+      "reviewer": "site-review-rt1pdVY5DYCZRYd21PwWvVKHp4nhSHaWrw8-9FA-JNs",
+      "scope": "Conjecture 7 is the independently stated original question. The arbitrary list follows the use of meld in the original definition and the preceding rectair and rectangle results. The statement allows repetition and leaves intermediate and final shapes unrestricted among partitions.",
+      "source_statement": "Bašić, Gottlieb, and Krnc, CRIM: A Natural Game on Integer Partitions, arXiv version one, page 19, Section 5.1, Conjecture 7: A meld of losing thick hooks is losing."
+    },
+    "dependencies": "The target uses Mathlib and defines all game and meld operations internally. The paper supplies the definitions and motivation. Its individual-factor and neighboring closure results serve as background for the conjecture.",
+    "domains": "Every quantified factor list is finite. The thickness inequalities ensure both blocks are present with positive row lengths. Meld and each legal move preserve the partition representation, so the game test is used only on valid partitions.",
+    "nonvacuity": "The thick hook with two rows of length five and a final row of length two has three rows and five columns and is losing by Theorem 9. It can occur as a factor and the statement permits repeated copies.",
+    "preparer": "site-publication-de38abd7b8ec50c1ed2570e08be95c49e063fd44",
+    "reviewer": "site-review-rt1pdVY5DYCZRYd21PwWvVKHp4nhSHaWrw8-9FA-JNs",
+    "source_sha256": "a0f0701accbcded5d453e0f5c940ba097a018a74a8ca500800d81b1274f1247c",
+    "target_digest": "760753b314ac4c1c19f642ef516151cf888f5c134384b1f36104d6f053dde70e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ina Bašić",
+      "Eric Gottlieb",
+      "Matjaž Krnc"
+    ],
+    "locator": "Section 5.1, Understanding operations on partitions, Conjecture 7, page 19 (printed and PDF).",
+    "path": "README.md",
+    "prior_credit": "Ina Bašić, Eric Gottlieb, and Matjaž Krnc stated Conjecture 7. In the same paper, their Theorem 9 gives the Sprague–Grundy values of individual thick hooks, and Theorems 3 and 16 give meld closure for balanced rectairs and losing rectangles, respectively.",
+    "revision": "de38abd7b8ec50c1ed2570e08be95c49e063fd44",
+    "sha256": "a0f0701accbcded5d453e0f5c940ba097a018a74a8ca500800d81b1274f1247c"
+  },
+  "source_digest": "a0f0701accbcded5d453e0f5c940ba097a018a74a8ca500800d81b1274f1247c",
+  "sources": {
+    "README.md": {
+      "sha256": "a0f0701accbcded5d453e0f5c940ba097a018a74a8ca500800d81b1274f1247c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isThickHook : List ℕ → Prop := fun rows =>\n    ∃ r a c b : ℕ,\n      a < r ∧ 2 ≤ a ∧ b < c ∧ 2 ≤ b ∧\n        rows = List.replicate a c ++ List.replicate (r - a) b\n  let meld : List ℕ → List ℕ → List ℕ := fun left right =>\n    let offset := left.headD 0\n    right.map (fun width => offset + width) ++ left\n  let moves : List ℕ → List (List ℕ) := fun rows =>\n    let rowMoves := (List.range rows.length).map fun index =>\n      rows.take index ++ rows.drop (index + 1)\n    let columnMoves := (List.range (rows.headD 0)).map fun index =>\n      (rows.map fun width => if index < width then width - 1 else width).filter\n        (fun width => decide (0 < width))\n    rowMoves ++ columnMoves\n  let losingWithFuel : ℕ → List ℕ → Bool := fun fuel =>\n    Nat.rec (motive := fun _ => List ℕ → Bool)\n      (fun _ => true)\n      (fun _ losingSmaller rows => Bool.not ((moves rows).any losingSmaller)) fuel\n  let isLosing : List ℕ → Prop := fun rows => losingWithFuel rows.sum rows = true\n  ∀ hooks : List (List ℕ),\n    (∀ hook ∈ hooks, isThickHook hook ∧ isLosing hook) →\n      isLosing (hooks.foldr meld [])\n",
+    "state": "preparing",
+    "target_digest": "760753b314ac4c1c19f642ef516151cf888f5c134384b1f36104d6f053dde70e"
+  },
+  "target_id": "proposition"
+}
