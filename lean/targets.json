@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-025051-F702-MeldsOfLosingThickHooksAreLosing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 0$ and let $(H_1,\\ldots,H_n)$ be an ordered list of thick hooks. Suppose that each $H_i$ is a losing position in normal-play CRIM. Prove or refute that $H_1\\diamond\\cdots\\diamond H_n$ is also losing.",
+          "title": "Melds of losing thick hooks in CRIM (Conjecture 7)",
+          "value": "The conjecture asks whether losing thick hooks can be used to construct larger losing CRIM positions by successive ordered melds."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 0$，$(H_1,\\ldots,H_n)$ 是一个有序的厚钩形分拆列表。若每个 $H_i$ 都是 CRIM 正常玩法的必败局面，证明或否证其合并 $H_1\\diamond\\cdots\\diamond H_n$ 也是必败局面。",
+          "title": "CRIM 中必败厚钩形的合并（猜想 7）",
+          "value": "该猜想研究能否依次合并必败厚钩形，从而构造更大的 CRIM 必败局面。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ina Bašić",
+          "Eric Gottlieb",
+          "Matjaž Krnc"
+        ],
+        "locator": "Section 5.1, Understanding operations on partitions, Conjecture 7, page 19 (printed and PDF).",
+        "path": "README.md",
+        "prior_credit": "Ina Bašić, Eric Gottlieb, and Matjaž Krnc stated Conjecture 7. In the same paper, their Theorem 9 gives the Sprague–Grundy values of individual thick hooks, and Theorems 3 and 16 give meld closure for balanced rectairs and losing rectangles, respectively.",
+        "revision": "de38abd7b8ec50c1ed2570e08be95c49e063fd44",
+        "sha256": "a0f0701accbcded5d453e0f5c940ba097a018a74a8ca500800d81b1274f1247c"
+      },
+      "state": "preparing",
+      "target_digest": "760753b314ac4c1c19f642ef516151cf888f5c134384b1f36104d6f053dde70e"
+    }
+  }
 }
