@@ -24,6 +24,30 @@
           "value": "该猜想研究能否依次合并必败厚钩形，从而构造更大的 CRIM 必败局面。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty list melds to the empty terminal partition and is losing. A singleton melds to its sole factor and is covered by the hypothesis. The final row and final column of a nonempty diagram are included in the move enumerations.",
+        "correspondence": {
+          "conclusion": "The proposition says the single partition obtained by the ordered meld of all factors is a losing CRIM position.",
+          "correspondence": "The natural-number row lists encode Young diagrams. The two enumerations give precisely the original CRIM options on reachable partitions. Each option strictly reduces area, so the Boolean losing recursion has enough fuel and tests the same normal-play outcome.",
+          "definitions": "The source represents partitions by decreasing positive parts, defines thick hooks as two constant-width blocks, and defines the ordered meld by shifting and prepending the right operand. The game deletes one row or one column and uses normal play.",
+          "hypotheses": "The factors form a finite list in the specified order. Each independently has thick-hook shape and is a losing position before the meld is taken.",
+          "reviewer": "site-review-rt1pdVY5DYCZRYd21PwWvVKHp4nhSHaWrw8-9FA-JNs",
+          "scope": "Conjecture 7 is the independently stated original question. The arbitrary list follows the use of meld in the original definition and the preceding rectair and rectangle results. The statement allows repetition and leaves intermediate and final shapes unrestricted among partitions.",
+          "source_statement": "Bašić, Gottlieb, and Krnc, CRIM: A Natural Game on Integer Partitions, arXiv version one, page 19, Section 5.1, Conjecture 7: A meld of losing thick hooks is losing."
+        },
+        "dependencies": "The target uses Mathlib and defines all game and meld operations internally. The paper supplies the definitions and motivation. Its individual-factor and neighboring closure results serve as background for the conjecture.",
+        "domains": "Every quantified factor list is finite. The thickness inequalities ensure both blocks are present with positive row lengths. Meld and each legal move preserve the partition representation, so the game test is used only on valid partitions.",
+        "evidence": {
+          "audit_sha256": "047047cf04c30bad83c3e08aa071fec70ddddb3ea6a3a51211bf6643687b5fad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "94edfaeac5c60e3d83cfa6065e6d308d27b8c75abca846421b1ef29a0d1282b0"
+        },
+        "nonvacuity": "The thick hook with two rows of length five and a final row of length two has three rows and five columns and is losing by Theorem 9. It can occur as a factor and the statement permits repeated copies.",
+        "preparer": "site-publication-de38abd7b8ec50c1ed2570e08be95c49e063fd44",
+        "reviewer": "site-review-rt1pdVY5DYCZRYd21PwWvVKHp4nhSHaWrw8-9FA-JNs",
+        "source_sha256": "a0f0701accbcded5d453e0f5c940ba097a018a74a8ca500800d81b1274f1247c",
+        "target_digest": "760753b314ac4c1c19f642ef516151cf888f5c134384b1f36104d6f053dde70e"
+      },
       "source": {
         "authors": [
           "Ina Bašić",
@@ -36,7 +60,7 @@
         "revision": "de38abd7b8ec50c1ed2570e08be95c49e063fd44",
         "sha256": "a0f0701accbcded5d453e0f5c940ba097a018a74a8ca500800d81b1274f1247c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "760753b314ac4c1c19f642ef516151cf888f5c134384b1f36104d6f053dde70e"
     }
   }
