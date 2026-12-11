@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict height and width inequalities ensure two distinct nonempty blocks. Natural subtraction gives the genuine positive size of the second block.",
+      "clause": "partition-and-thick-hook",
+      "conclusion": "The list equality characterizes exactly the thick-hook input shape, which yields a weakly decreasing list of positive row lengths.",
+      "definitions": "The first replication gives the block of wide rows. The second gives the remaining rows at the smaller width, in the order specified on page five.",
+      "dependencies": "Natural numbers implement the positive integer data after the four inequalities. Replication expresses the exponential notation for repeated parts.",
+      "hypotheses": "The wide block must have at least two rows and be shorter than the total height. The narrower width must be at least two and strictly below the greater width.",
+      "nonvacuity": "Two rows of length five and one row of length two meet the thickness bounds and supply a valid test shape.",
+      "quantifiers": "For each factor, four natural numbers are existentially quantified within that factor condition.",
+      "scope_and_credit": "Sections 2.1 and 2.2 of the cited preprint give the partition and thick-hook definitions. Independent factor parameters preserve their use in Conjecture 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has no row index. Either endpoint of a nonempty list is included, and deleting the sole row yields the empty list.",
+      "clause": "row-moves",
+      "conclusion": "Every listed result is exactly one permitted row deletion and retains the order of the surviving rows.",
+      "definitions": "The list prefix before the chosen row is concatenated with the suffix following the chosen row.",
+      "dependencies": "The row operation uses only list range, take, drop and concatenation. A positive row length guarantees strict area decrease.",
+      "hypotheses": "The input is a partition encoded as a finite list of positive weakly decreasing row lengths.",
+      "nonvacuity": "A diagram with at least one row always contributes a row move. Equal row lengths may yield duplicate successors with the same outcome.",
+      "quantifiers": "The finite range enumerates every row index from zero up to one less than the number of rows.",
+      "scope_and_credit": "Section 3 on page eight permits deletion of an arbitrary row of the Young diagram.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty diagram the first width defaults to zero and yields no options. Deleting the only column removes every row.",
+      "clause": "column-moves",
+      "conclusion": "Each computed option agrees with deleting that column, which is also row deletion on the conjugate followed by conjugation back.",
+      "definitions": "Subtracting one from a row longer than the zero-based index removes its cell in that column. Filtering zero removes empty rows.",
+      "dependencies": "The column range depends on the leading width. Map and filter preserve weak decrease and leave only positive widths.",
+      "hypotheses": "Weak decrease makes the first row the widest. Thus the allowed indices are exactly the existing columns.",
+      "nonvacuity": "The top row always intersects every permissible column, so each enumerated deletion removes at least one cell.",
+      "quantifiers": "Every column index from zero up to one less than the first row length is included on a nonempty partition.",
+      "scope_and_credit": "Page eight of Section 3 defines column moves by conjugation and identifies them with the Young diagram operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At area zero the position is empty and the base value gives a loss for the player to move. A terminal position with positive fuel also returns true because its successor list is empty.",
+      "clause": "normal-play-losing",
+      "conclusion": "The evaluation identifies exactly the losing positions. After a move, the remaining fuel is at least the smaller diagram area, so induction applies to all successors.",
+      "definitions": "The next player wins exactly when some move reaches a losing successor. Negating this test gives the losing outcome under normal play.",
+      "dependencies": "Correctness follows from the normal-play terminal convention and strict decrease of area. Boolean existence makes repeated moves to the same diagram harmless.",
+      "hypotheses": "The reachable diagrams are finite and each move removes at least one cell. Starting fuel is the sum of row lengths.",
+      "nonvacuity": "The empty diagram is losing and a single occupied cell is winning by moving to it. The Boolean convention distinguishes these two outcomes.",
+      "quantifiers": "The outcome is evaluated for each position reached under the finite legal-move relation. The Boolean checks existence of a losing successor.",
+      "scope_and_credit": "Section 2.3 on page six uses the normal-play losing convention relevant to Conjecture 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With empty right input the mapped block is empty. With empty left input the offset is zero and the appended block is empty.",
+      "clause": "ordered-meld",
+      "conclusion": "Mapping with the fixed offset and appending the left list gives the source meld and preserves its operand order.",
+      "definitions": "Every part in the right factor is increased by the first part in the left factor. Those parts precede the unchanged left rows.",
+      "dependencies": "When both factors are nonempty the new first width is their first-width sum. Successive offsets therefore add, giving associativity together with the empty identity.",
+      "hypotheses": "For nonempty inputs the right block stays positive and weakly decreasing and lies above the first part of the left block.",
+      "nonvacuity": "For two factors, both shifted right rows and the original left rows appear in the computation. Their widths determine the result.",
+      "quantifiers": "The binary formula applies to each pair of nonempty partitions. The fold uses its associative extension to arbitrary finite lists.",
+      "scope_and_credit": "Section 2.1 on page four defines meld and records the empty partition as its two-sided identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero factors the empty terminal partition is losing. With one factor the identity law reduces the conclusion to its losing hypothesis.",
+      "clause": "conjecture-seven",
+      "conclusion": "The result asserts that the whole ordered meld is losing. A proof or disproof is judged against this positive implication.",
+      "definitions": "Each factor is a thick hook and a normal-play losing position. The right fold evaluates meld with the first factor as the outer left operand.",
+      "dependencies": "The goal depends on the local definitions of thick hooks, meld, legal moves and the area-bounded normal-play test. It states an outcome, with no proof built into the target.",
+      "hypotheses": "Every listed factor must satisfy both predicates individually. Factor dimensions may vary and no additional condition is imposed on intermediate shapes.",
+      "nonvacuity": "Theorem 9 gives normal-play losing status to the thick hook with row lengths five, five, and two. Lists containing repeated copies satisfy the hypotheses.",
+      "quantifiers": "The universal quantifier covers every finite ordered list including repeated factors, with a condition on every list member.",
+      "scope_and_credit": "The three paper authors themselves pose Conjecture 7 in Section 5.1 on page 19. The neighboring closure results apply to their respective rectangle and rectair families.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "94edfaeac5c60e3d83cfa6065e6d308d27b8c75abca846421b1ef29a0d1282b0",
+  "repository": "lean4human/L4H-20261211-025051-F702-MeldsOfLosingThickHooksAreLosing",
+  "reviewer_operation": "site-review-rt1pdVY5DYCZRYd21PwWvVKHp4nhSHaWrw8-9FA-JNs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean cover the whole conjecture of Bašić, Gottlieb, and Krnc: the partition and thick-hook domains, the row and column moves, the normal-play outcome, and the implication from all factors being losing thick hooks to the ordered meld being losing. The arbitrary finite list agrees with Section 2.1 and the neighboring meld results discussed immediately before Conjecture 7. The empty and singleton cases follow from the identity and terminal conventions.",
+  "source_digest": "a0f0701accbcded5d453e0f5c940ba097a018a74a8ca500800d81b1274f1247c",
+  "target_id": "proposition"
+}
